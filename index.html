@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vibe Coding Vocabulary</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<svg width="0" height="0" aria-hidden="true" focusable="false" style="position:absolute">
+<defs>
+<linearGradient id="gInk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#586e75"/><stop offset="1" stop-color="#93a1a1"/></linearGradient>
+<linearGradient id="gFi" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#eee8d5"/><stop offset="1" stop-color="#93a1a1"/></linearGradient>
+<linearGradient id="gGlass" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#eee8d5" stop-opacity=".9"/><stop offset="1" stop-color="#eee8d5" stop-opacity=".25"/></linearGradient>
+<linearGradient id="gPanel" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#93a1a1" stop-opacity=".18"/><stop offset="1" stop-color="#93a1a1" stop-opacity=".06"/></linearGradient>
+<linearGradient id="gA_game" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#cb4b16"/><stop offset="1" stop-color="#dc3226"/></linearGradient>
+<linearGradient id="gF_game" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#cb4b16" stop-opacity=".85"/><stop offset="1" stop-color="#dc3226" stop-opacity=".55"/></linearGradient>
+<linearGradient id="gA_graphics" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#b58900"/><stop offset="1" stop-color="#6c71c4"/></linearGradient>
+<linearGradient id="gF_graphics" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#b58900" stop-opacity=".85"/><stop offset="1" stop-color="#6c71c4" stop-opacity=".55"/></linearGradient>
+<linearGradient id="gA_interface" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#d33682"/><stop offset="1" stop-color="#cb4b16"/></linearGradient>
+<linearGradient id="gF_interface" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#d33682" stop-opacity=".85"/><stop offset="1" stop-color="#cb4b16" stop-opacity=".55"/></linearGradient>
+<linearGradient id="gA_product" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#859900"/><stop offset="1" stop-color="#b58900"/></linearGradient>
+<linearGradient id="gF_product" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#859900" stop-opacity=".85"/><stop offset="1" stop-color="#b58900" stop-opacity=".55"/></linearGradient>
+<linearGradient id="gA_engineering" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2aa198"/><stop offset="1" stop-color="#268bd2"/></linearGradient>
+<linearGradient id="gF_engineering" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2aa198" stop-opacity=".85"/><stop offset="1" stop-color="#268bd2" stop-opacity=".55"/></linearGradient>
+<linearGradient id="gA_theory" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#6c71c4"/><stop offset="1" stop-color="#268bd2"/></linearGradient>
+<linearGradient id="gF_theory" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#6c71c4" stop-opacity=".85"/><stop offset="1" stop-color="#268bd2" stop-opacity=".55"/></linearGradient>
+</defs>
+</svg>
+<a class="skip" href="#lib">Skip to terms</a>
+<header class="wrap head">
+<h1 id="tagline"></h1>
+<p id="intro"></p>
+<div class="search">
+<input id="q" type="search" autocomplete="off" spellcheck="false">
+<button id="clear" type="button" hidden>Clear search</button>
+</div>
+<div class="langs" id="langs"></div>
+</header>
+<nav class="wrap rows" id="gwrap" aria-label="Domains"></nav>
+<nav class="wrap rows" id="swrap" aria-label="Sections"></nav>
+<main class="wrap lib" id="lib"></main>
+<footer class="wrap foot"><p id="foot"></p><p class="attr" id="attr"></p></footer>
+<div class="tray" id="tray" hidden>
+<span class="lbl"><span id="num">0</span><span id="trayTxt">terms in your prompt</span></span>
+<button class="btn" id="review" type="button">Review</button>
+<button class="btn pri" id="copyPrompt" type="button">Copy prompt</button>
+</div>
+<dialog id="dlg">
+<div class="scrim"></div>
+<section class="panel">
+<div class="grab"></div>
+<div class="ph"><h2><span class="num" id="dlgNum"></span><span id="dlgTitle"></span></h2>
+<button class="ib" id="dlgClose" type="button" aria-label="Close">✕</button></div>
+<div class="pb">
+<label id="lblFirst">Optional first line</label>
+<textarea id="first" rows="2"></textarea>
+<ul class="picked" id="picked"></ul>
+<div class="preview" id="preview"></div>
+</div>
+<div class="pf">
+<button class="btn pri" id="copyPrompt2" type="button">Copy prompt</button>
+<div class="agents" id="agents"></div>
+</div>
+</section>
+</dialog>
+<script src="art.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
