@@ -11,15 +11,16 @@ jobs:
     permissions:
       contents: read
     steps:
-      - uses: actions/checkout@v4
+      # GitHub SHA-256 repositories cannot be fetched by commit SHA, so clone by branch.
+      - name: Clone repository
+        run: git clone --depth 1 --branch main "https://github.com/${{ github.repository }}.git" .
       - uses: actions/setup-node@v4
         with:
           node-version: 22
       - run: node tools/build.mjs
       - run: node tools/check.mjs
       - name: Deploy to Cloudflare Pages
-        uses: cloudflare/wrangler-action@v3
-        with:
-          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
-          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
-          command: pages deploy dist --project-name=vibe-coding-vocab --branch=main
+        run: npx --yes wrangler@4 pages deploy dist --project-name=vibe-coding-vocab --branch=main
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
