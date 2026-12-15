@@ -1,6 +1,6 @@
 // Merge en.json + translations.json (+ optional sections.json) into data/<lang>.json.
 // Run: node tools/build.mjs   (from repo root)
-import { readFileSync, writeFileSync } from "node:fs";
+import { readFileSync, writeFileSync, mkdirSync, copyFileSync, rmSync } from "node:fs";
 
 const en = JSON.parse(readFileSync("data/en.json", "utf8"));
 const tr = JSON.parse(readFileSync("data/translations.json", "utf8"));
@@ -73,3 +73,11 @@ for (const [lang, map] of Object.entries(langs)) {
   const missing = sections.flatMap(s => s.terms.filter(e => lang !== "en" && (!e.t || !e.d || e.t === e.d)).map(e => e.id));
   console.log(`${lang}: ${sections.length} sections, ${sections.reduce((a, s) => a + s.terms.length, 0)} terms, missing: ${missing.length}${missing.length ? " " + missing.slice(0, 5).join(",") : ""}`);
 }
+
+// Static site output for Cloudflare Pages (git-connected build uses destination dir "dist").
+rmSync("dist", { recursive: true, force: true });
+mkdirSync("dist", { recursive: true });
+for (const f of ["index.html", "app.js", "art.js", "style.css"]) copyFileSync(f, `dist/${f}`);
+mkdirSync("dist/data", { recursive: true });
+for (const l of ["en", "zh-Hans", "zh-Hant", "ja"]) copyFileSync(`data/${l}.json`, `dist/data/${l}.json`);
+console.log("dist: static site written");
